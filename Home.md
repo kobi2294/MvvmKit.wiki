@@ -1,0 +1,16 @@
+# MvvmBase Framework # 
+
+## Preface
+MvvmBase is a strongly opinionated MVVM Framework that helps to build advanced WPF applications. The framework is based on the following principles: 
+* View Model First MVVM
+* Unidirectional Binding from the view model to the view
+* Design time data and "Blendability"
+* "Lazy" loading of hidden view models
+* Task Based Asynchronous model services
+* Region Based Navigation
+* IoC and Dependency Injection using Unity
+
+## Additional Packages
+The framework relies on several utility packages. It also provides some of them to the developer:
+* Disposables: A package that provides classes that help create IDisposable implementations for various use cases
+* Weak: A package the contains several weak delegate classes. A weak delegate is a delegate that uses WeakReference to point to the target object, so the target may be garbage collected. This helps to avoid common memory leaks causes by using delegates
