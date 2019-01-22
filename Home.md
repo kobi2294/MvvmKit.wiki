@@ -1,7 +1,7 @@
-# MvvmBase Framework # 
+# MvvmKit Framework and Toolkit # 
 
 ## Preface
-MvvmBase is a strongly opinionated MVVM Framework that helps to build advanced WPF applications. The framework is based on the following principles: 
+MvvmKit is a strongly opinionated MVVM Framework and toolkit that helps to build advanced WPF applications. The framework is based on the following principles: 
 * View Model First MVVM
 * Unidirectional Binding from the view model to the view
 * Design time data and "Blendability"
