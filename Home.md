@@ -13,7 +13,7 @@ MvvmKit is a strongly opinionated MVVM Framework and toolkit that helps to build
 ## Additional Packages
 The framework relies on several utility packages. It also provides some of them to the developer:
 * [[Disposables]]: A package that provides classes that help create IDisposable implementations for various use cases
-* Weak: A package the contains several weak delegate classes. A weak delegate is a delegate that uses WeakReference to point to the target object, so the target may be garbage collected. This helps to avoid common memory leaks causes by using delegates
+* [[Weak]]: A package the contains several weak delegate classes. A weak delegate is a delegate that uses WeakReference to point to the target object, so the target may be garbage collected. This helps to avoid common memory leaks causes by using delegates
 * Indexers: A package that contains classes that make it is to create indexed properties
 * Data Structures: A package that contains several high level data structures
 * Async: A package that provides enhacments to TPL mostly oriented around the ability to create asynchronous services for MVVM
