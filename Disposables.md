@@ -25,6 +25,9 @@ The static class `Disposables` contains shortcut methods that create various dis
 | `Call(Action<IDisposable> callback)` | returns a disposable that will execute the provided action, and pass itself to it |
 |`Call<T>(Action<IDisposableWithData<T>> action, T data)` | returns a disposable that will execute the provided action, and pass itself, with the data it carries, to the action |
 
+
+***
+
 ## Details
 ### BaseDisposable
 #### Highlights
