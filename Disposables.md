@@ -15,6 +15,16 @@ This package contains classes that help to easily create objects that take advan
 | `BaseDisposableWithData<T>` | Inherits from `BaseDisposable` and adds a `Data` property |
 | `Disposables` | Static class with shortcut methods, that create various types of disposables |
 
+### Shortcuts
+The static class `Disposables` contains shortcut methods that create various disposables:
+| Method | Description |
+| ------ | ----------- |
+| `WithData<T>(T data)` | returns a disposable that implements `IDisposableWithData<T>` with the provided data |
+| `Call(Action action)` | returns a disposable that will execute the provided action after it was disposed |
+| `Call<T>(Action<T> action, T data)` | returns a disposable that will execute the provided action and pass the provided data to it |
+| `Call(Action<IDisposable> callback)` | returns a disposable that will execute the provided action, and pass itself to it |
+|`Call<T>(Action<IDisposableWithData<T>> action, T data)` | returns a disposable that will execute the provided action, and pass itself, with the data it carries, to the action |
+
 ## Details
 ### BaseDisposable
 #### Highlights
@@ -81,14 +91,6 @@ This package contains classes that help to easily create objects that take advan
 #### Highlights
 * Static class with several shortcut methods that create disposables with specific functionality
 * Allows to easily create Disposables that run specific code on dispose, and carry data with them.
-#### Methods
-| Method | Description |
-| ------ | ----------- |
-| `WithData<T>(T data)` | returns a disposable that implements `IDisposableWithData<T>` with the provided data |
-| `Call(Action action)` | returns a disposable that will execute the provided action after it was disposed |
-| `Call<T>(Action<T> action, T data)` | returns a disposable that will execute the provided action and pass the provided data to it |
-| `Call(Action<IDisposable> callback)` | returns a disposable that will execute the provided action, and pass itself to it |
-|`Call<T>(Action<IDisposableWithData<T>> action, T data)` | returns a disposable that will execute the provided action, and pass itself, with the data it carries, to the action |
 #### Example - Call
 ```C#
             // create a disposable that will write "Disposed!!!" to the console after it was disposed
