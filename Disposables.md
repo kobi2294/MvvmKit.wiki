@@ -17,6 +17,7 @@ This package contains classes that help to easily create objects that take advan
 
 ### Shortcuts
 The static class `Disposables` contains shortcut methods that create various disposables:
+
 | Method | Description |
 | ------ | ----------- |
 | `WithData<T>(T data)` | returns a disposable that implements `IDisposableWithData<T>` with the provided data |
