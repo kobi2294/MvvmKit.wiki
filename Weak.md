@@ -1,6 +1,8 @@
 # The Weak Delegates package
 ## Overview
-This package contains classes that can be used as replacement for various delegate types such as `Action`, `Func`, events, and multicast delegates. The difference between them and the **"normal"** delegates, is that they hold a weak reference to their target, so that they do not force that target to stay in memory, and allow it to be garbase collected
+This package contains classes that can be used as replacement for various delegate types such as `Action`, `Func`, events, and multicast delegates. The difference between them and the **"normal"** delegates, is that they hold a weak reference to their target, so that they do not force that target to stay in memory, and allow it to be garbase collected.
+## Example
+
 ### Interfaces
 | Name | Description |
 | ---- | ----------- |
