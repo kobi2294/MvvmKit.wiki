@@ -21,3 +21,14 @@ This package contains classes that can be used as replacement for various delega
 | `WeakEvent` | Weak replacement to an event. You can add several listeners - each one is a `WeakAction<object>` |
 | `WeakEvent<T>` | Same as `WeakEvent` but with a specific type of event parameter, so listerens are `WeakAction<object, T>` |
 
+### Shortcuts
+The `Weaks` static class provides a set of extension methods, all called `ToWeak` which create a Weak delegate wrapper for a specific delegate. For each delegate you need to provide an owner object, that controls the lifespan of the weak delegate in case it is a closure class (which otherwise will be garbase collected instantly).
+
+| From | To | 
+| ---- | -- |
+| `Action` | `WeakAction` |
+| `Action<T>` | `WeakAction<T>` |
+| `Action<T1, T2>` | `WeakAction<T1, T2>` |
+| `Func<TRes>` | `WeakFunc<TRes>` |
+| `Func<T, TRes>` | `WeakFunc<T, TRes>` |
+
