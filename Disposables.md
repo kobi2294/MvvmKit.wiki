@@ -89,4 +89,31 @@ This package contains classes that help to easily create objects that take advan
 | `Call<T>(Action<T> action, T data)` | returns a disposable that will execute the provided action and pass the provided data to it |
 | `Call(Action<IDisposable> callback)` | returns a disposable that will execute the provided action, and pass itself to it |
 |`Call<T>(Action<IDisposableWithData<T>> action, T data)` | returns a disposable that will execute the provided action, and pass itself, with the data it carries, to the action |
+#### Example - Call
+```C#
+            // create a disposable that will write "Disposed!!!" to the console after it was disposed
+            var disposable = MvvmKit.Disposables.Call(() => Console.WriteLine("Disposed!!!"));
+            using (disposable)
+            {
+                Console.WriteLine("Using Disposble");
+            }
+```
+#### Example - Call with self and data
+```C#
+        public static void Run()
+        {
+            var disposable = MvvmKit.Disposables.Call(OnDispose, 42);
+
+            using (disposable)
+            {
+                Console.WriteLine("Using disposble with data: " + disposable.Data);
+            }
+        }
+
+        public static void OnDispose(IDisposableWithData<int> disposable)
+        {
+            Console.WriteLine("Disposing object with data: " + disposable.Data);
+        }
+
+```
 
