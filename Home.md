@@ -15,6 +15,6 @@ The framework relies on several utility packages. It also provides some of them 
 * [[Disposables]]: A package that provides classes that help create IDisposable implementations for various use cases
 * [[Weak]]: A package the contains several weak delegate classes. A weak delegate is a delegate that uses WeakReference to point to the target object, so the target may be garbage collected. This helps to avoid common memory leaks causes by using delegates
 * [[Indexers]]: A package that contains classes that make it easy to create indexed properties
-* [[DataStructures|Data Structures]]: A package that contains several high level data structures
+* [[Data Structures|DataStructures]]: A package that contains several high level data structures
 * Async: A package that provides enhacments to TPL mostly oriented around the ability to create asynchronous services for MVVM
 * Mvvm: The main purpose of this kit, the mvvm base classes and utilities that allow to create responsive and well designed WPF Applications.
