@@ -1,6 +1,94 @@
 # The Weak Delegates package
 ## Overview
 This package contains classes that can be used as replacement for various delegate types such as `Action`, `Func`, events, and multicast delegates. The difference between them and the **"normal"** delegates, is that they hold a weak reference to their target, so that they do not force that target to stay in memory, and allow it to be garbase collected.
+
+## Example
+Here is a typical demo of the `WeakAction` wrapper. In this example we have two classes. A `Listener` object and a 'Performer' object. The `Listener` has a `ListenTo` Method which takes a `Performed` and registers a callback in it. The `Performer` exposes a `OnPerformCallback` method takes a delegate and keeps a reference to it, calling it whenever the `Perform` method is called.
+
+This is the Listener:
+```C#
+    public class Listener
+    {
+        public void ListenTo(Performer performer)
+        {
+            performer.OnPerformCallback(this, () =>
+            {
+                Console.WriteLine("Listener reacting to performer object");
+            });
+        }
+    }
+```
+
+And this is a classic implementation of the performer:
+```C#
+    public class Performer
+    {
+        Action _callback;
+
+        public void OnPerformCallback(Action callback)
+        {
+            _callback = callback;
+        }
+
+        public void Perform()
+        {
+            _callback.Invoke();
+        }
+    }
+```
+If we do not use weak delegates, as long as the performer instance is alive, the listener can not be garbage collected, even if it is not required anymore because the performer holds a delegate which has a strong reference to the listener. 
+Instead, we implement the performer using `WeakAction`:
+```C#
+    public class Performer
+    {
+        WeakAction weakCallback;
+
+        public void OnPerformCallback(object owner, Action callback)
+        {
+            weakCallback = callback.ToWeak(owner);
+        }
+
+        public void Perform()
+        {
+            Console.WriteLine($"IsAlive={weakCallback.IsAlive}");
+            weakCallback.Execute();
+        }
+    }
+```
+This way, the performer holds a `WeakAction` which by itself only holds a weak reference of the listner. The listener may be garbage collected, and in that case, when the performer executes the weak delegate, it will not really call the delegate because the target was already collected.
+
+Here is a program that demonstrates this:
+```C#
+    public static class WeakDelegateDemo
+    {
+        public static void Run()
+        {
+            var listener = new Listener();
+            var performer = new Performer();
+            listener.ListenTo(performer);
+
+            Console.WriteLine("Calling delegate");
+            performer.Perform();
+
+            GC.Collect();
+            Console.WriteLine("Calling delegate after garbage collection while still referencing listener");
+            performer.Perform();
+
+            listener = null;
+            GC.Collect();
+            Console.WriteLine("Calling delegate after nulling listener and garbage collection");
+            performer.Perform();
+
+            Console.WriteLine("Demo Completed");
+        }
+    }
+```
+We run the `Perform` method 3 times, forcing garbage collection between each call. The second garbage collection is performed after we remove all references to the listener, which causes it to be garbage collected. If you run this example, you will see that on the third `Perform` the listener is not called.
+
+
+***
+
+
 ## Use Cases
 All weak delegate classes share common logic and functionality. There are several functionality differences between them, but as far as being "weak" is concerened, they all function the same. There are several use cases for all of them:
 ### Member Delegates
