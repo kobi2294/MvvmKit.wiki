@@ -72,3 +72,16 @@ The package includes the following interfaces
 | `IWriteableIndexer<K1, K2, T>` | The same as it's readonly counterpart, but the values may also be modified using the key |
 | `IWriteableIndexer<K1, K2, K3, T>` | The same as it's readonly counterpart, but the values may also be modified using the key |
 | `IWriteableIndexer<K1, K2, K3, K4, T>` | The same as it's readonly counterpart, but the values may also be modified using the key |
+
+## Shortcuts
+The `Indexers` class contains a list of static methods and extension methods that can be used to create indexers. They are meant to be used as fluent api's so you can chain them to create the indexer that you need.
+
+* You may use dictionaries to create readonly or read-write indexers.
+* Use the `ReadOnly` Method to create a single key read only indexer. 
+* You can supply either a getter function or a dictionary as parameter.
+* Use the `Writeable` method to create a single key read write indexer.
+* You can supply either a pair of getter and setter methods, or a dictionary.
+* You can convert a read only indexer to read-write using the `Writeable` extension method.
+* Vice versa, you can convert a read-write indexer to read-only using the `ReadOnly` method.
+* You can add sets of keys to the same indexer using the `And` Method. It also accepts either access methods or dictionaries.
+
