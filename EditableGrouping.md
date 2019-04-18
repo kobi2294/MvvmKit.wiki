@@ -9,3 +9,22 @@ Provides an editable implementation of the `IGrouping<K, T>` interface. This mea
 * Use the `RemoveWhere` method to remove multiple elements according to provided predicate
 * Use the `Reset` method to replace the list of values with an alternative list
 
+## Extension methods
+Use the `ToEditableGrouping` grouping to convert the following into `EditableGrouping<K, T>`:
+* `IGrouping<K, T>`
+* `IEnumerable<T>` - providing a key
+
+## Example
+```C#
+            var eg = new MvvmKit.EditableGrouping<int, string>(4);
+            eg.Reset("Four", "Quattro", "Arba", "Vier");
+            eg.Add("yottsu");
+
+
+            Console.WriteLine($"There are {eg.Count} ways to say 4");
+            Console.WriteLine(String.Join(", ", eg));
+
+            eg.RemoveWhere(s => s.Length > 4);
+            Console.WriteLine("But these are the short ones:");
+            Console.WriteLine(String.Join(", ", eg));
+```
