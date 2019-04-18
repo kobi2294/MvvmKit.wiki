@@ -20,7 +20,6 @@ Use the `ToEditableGrouping` grouping to convert the following into `EditableGro
             eg.Reset("Four", "Quattro", "Arba", "Vier");
             eg.Add("yottsu");
 
-
             Console.WriteLine($"There are {eg.Count} ways to say 4");
             Console.WriteLine(String.Join(", ", eg));
 
