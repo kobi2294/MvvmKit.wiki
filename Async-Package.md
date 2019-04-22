@@ -12,6 +12,12 @@ When a ViewModel, or a service provides a delegate to another service (either by
 So, as said above, one of the 2 targets of the kit's async package, is to provide easy means to allow such seperation of concerns. Services should decide which threads their code should run in, and when they expose events, each object that registers to the event should be able to control the thread that runs the handler.
 
 ## The package content
-The async package has 2 sub packages and some other classes:
-* The async Context Delegates package - a set of classes that serve as delegates that are associated with a specific `TaskScheduler`
-* The async Primitives package - a set of classes that synchronize access to shared resources. This package is heavily infulenced by [Stephen Cleary's](https://github.com/StephenCleary) [AsyncEx library](https://github.com/StephenCleary/AsyncEx). 
+The async package has 2 sub packages:
+* The [[Async Context Delegates Package]] - a set of classes that serve as delegates that are associated with a specific `TaskScheduler`
+* The [[Async Primitives Package]] - a set of classes that synchronize access to shared resources. This package is heavily influenced by [Stephen Cleary's](https://github.com/StephenCleary) [AsyncEx library](https://github.com/StephenCleary/AsyncEx). 
+
+In Addition the package contains the following classes:
+* `AsyncContextRunner` - A wrapper around `TaskSchduler` that helps to run code using that specific scheduler. Allows to run both `async` methods and "normal" methods on the selected TaskSchduler
+* `DeferredTask<T>` - A fusion of `Task.FromResult<T>` and `TaskCompletionSource<T>`. Creates a task that has a result that is known in advanced, but this task is not created completed. You complete it by calling the method `DeferredTask.Complete`. 
+* `SingleThreadTaskScheduler` - A task scheduler that has it's own thread. It creates a thread when it is constructed, and schdules all tasks to this thread. 
+* [[Tasks]] - A static class with some TPL related shortcuts and extension methods
