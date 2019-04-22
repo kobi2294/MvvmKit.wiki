@@ -11,4 +11,7 @@ When a ViewModel, or a service provides a delegate to another service (either by
 
 So, as said above, one of the 2 targets of the kit's async package, is to provide easy means to allow such seperation of concerns. Services should decide which threads their code should run in, and when they expose events, each object that registers to the event should be able to control the thread that runs the handler.
 
-
+## The package content
+The async package has 2 sub packages and some other classes:
+* The async Context Delegates package - a set of classes that serve as delegates that are associated with a specific `TaskScheduler`
+* The async Primitives package - a set of classes that synchronize access to shared resources. This package is heavily infulenced by [Stephen Cleary's](https://github.com/StephenCleary) [AsyncEx library](https://github.com/StephenCleary/AsyncEx). 
