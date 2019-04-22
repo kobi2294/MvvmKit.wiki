@@ -13,7 +13,7 @@ In Addition the package contains the following classes:
 * `AsyncContextRunner` - A wrapper around `TaskSchduler` that helps to run code using that specific scheduler. Allows to run both `async` methods and "normal" methods on the selected TaskSchduler
 * `DeferredTask<T>` - A fusion of `Task.FromResult<T>` and `TaskCompletionSource<T>`. Creates a task that has a result that is known in advanced, but this task is not created completed. You complete it by calling the method `DeferredTask.Complete`. 
 * `SingleThreadTaskScheduler` - A task scheduler that has it's own thread. It creates a thread when it is constructed, and schdules all tasks to this thread. 
-* [[The `Tasks` class]] - A static class with some TPL related shortcuts and extension methods
+* [[The Tasks class]] - A static class with some TPL related shortcuts and extension methods
 
 ## Encapsulation of synchronization context
 MVVM development relies heavily on events and callbacks. A view model defines a set of events to notify the view of changes (such as `PropertyChanged`, `CollectionChanged` in collections, `CanExecuteChanged` in commands, `ErrorsChanged` in validation, and the list goes on). It also registers to events that model services expose in order to react to changes in data model. If you use the reactive pattern, you may not use events, but you will pass callbacks to observables. 
