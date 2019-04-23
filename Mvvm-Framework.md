@@ -1,7 +1,19 @@
 # The Mvvm Framework
-The Mvvm package is actually several packages, but it's also a **framework**. It has several base classes that you should use when implementing specific entities of the Mvvm pattern.
+The Mvvm Kit is a strongly opinionated framework the helps to build advanced WPF applications. 
 
-* **M for Model** - The most important class here is [[ServiceBase]] which is the base class you should use when implementing any service.
-* **VM for View Model** - The most important classes here are [[Bindable]] for "small" view models and [[ComponentBase]] for  view models of components. What is the difference between "small" view models and "component" view models? Read the [[Mvvm Acording to Kobi]] Article for detailed description of our flavour of Mvvm
-* **V for Views** - there is no special base class here, and we simply use `UserControl` but we do have several utility classes
-* Container - The container holds all 3 parts of MVVM and glues them together. It provides cross layer features such as Dependency Injection, Routing and Navigation, Bootstrapping, and some more.
+# Getting Started
+To create an MvvmKit application, do the following:
+1. Create a new project using the `Mvvm Kit Project Template` for visual studio
+2. Create Components using the `Mvvm Kit Component Template` for visual studio
+3. The view model is inherited from `ComponentBase`, add bindable properties and delegate commands to it.
+4. Each Component comes with a resource dictionary for design time data, add design time instances of your view model
+5. Draw the view using the Design Time Data.
+6. Creates Model services by inheriting from `ServiceBase`
+7. Add the services to the Unity container in the Bootstrapper.
+8. Consume the services in the view models by declaring them in the `Inject` Method.
+9. Expose service state changes using `AsyncEvent`
+9. Define global regions in the application using the GlobalRegions static class
+10. Define region hosts in the container view by using the GlobalHost attached properties
+11. If the region has a small constant set of possible views, you can define a router for that region and use it for navigation. Otherwise, you can perform navigations directly on the region using the region manager.
+12. You can define Dialog Components by inheriting the view model from `DialogBase` instead of `ComponentBase`.
+13. You can run the dialogs and collect the results using the regions manager and a dedicated dialogs host.
