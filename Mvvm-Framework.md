@@ -1,4 +1,4 @@
-# The Mvvm package
+# The Mvvm Framework
 The Mvvm package is actually several packages, but it's also a **framework**. It has several base classes that you should use when implementing specific entities of the Mvvm pattern.
 
 * **M for Model** - The most important class here is [[ServiceBase]] which is the base class you should use when implementing any service.
