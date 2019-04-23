@@ -17,4 +17,4 @@ The framework relies on several utility packages. It also provides some of them 
 * [[Indexers Package]]: A package that contains classes that make it easy to create indexed properties
 * [[Data Structures Package]]: A package that contains several high level data structures
 * [[Async Package]]: A package that provides enhacments to TPL mostly oriented around the ability to create asynchronous services for MVVM
-* [[Mvvm Package]]: The main purpose of this kit, the mvvm base classes and utilities that allow to create responsive and well designed WPF Applications.
+* [[Mvvm Framework]]: The main purpose of this kit, the mvvm base classes and utilities that allow to create responsive and well designed WPF Applications.
