@@ -1,7 +1,7 @@
 # The Mvvm Framework
 The Mvvm Kit is a strongly opinionated framework the helps to build advanced WPF applications. 
 
-# Getting Started
+## Getting Started
 To create an MvvmKit application, do the following:
 1. Create a new project using the `Mvvm Kit Project Template` for visual studio
 2. Create Components using the `Mvvm Kit Component Template` for visual studio
@@ -17,3 +17,8 @@ To create an MvvmKit application, do the following:
 11. If the region has a small constant set of possible views, you can define a router for that region and use it for navigation. Otherwise, you can perform navigations directly on the region using the region manager.
 12. You can define Dialog Components by inheriting the view model from `DialogBase` instead of `ComponentBase`.
 13. You can run the dialogs and collect the results using the regions manager and a dedicated dialogs host.
+
+## Core classes
+* Use the [[BootsrtapperBase class]] as base class to create your application bootstrapper
+* Use the [[Bindable class]] as base class to create small non navigateable, very basic view models (bindables)
+* Use the [[DelegateCommand class]] to create instances of commands, that implement the `ICommand` interface
