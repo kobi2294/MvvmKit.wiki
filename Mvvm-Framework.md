@@ -18,6 +18,10 @@ To create an MvvmKit application, do the following:
 12. You can define Dialog Components by inheriting the view model from `DialogBase` instead of `ComponentBase`.
 13. You can run the dialogs and collect the results using the regions manager and a dedicated dialogs host.
 
+## Core Concepts
+* Dependency Injection using Unity
+* [[Region Based Navigation]]
+
 ## Core classes
 * Use the [[BootsrtapperBase class]] as base class to create your application bootstrapper
 * Use the [[ComponentBase class]] as base class to all component view models.
