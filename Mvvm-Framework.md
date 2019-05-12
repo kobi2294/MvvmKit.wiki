@@ -20,5 +20,5 @@ To create an MvvmKit application, do the following:
 
 ## Core classes
 * Use the [[BootsrtapperBase class]] as base class to create your application bootstrapper
-* Use the [[Bindable class]] as base class to create small non navigateable, very basic view models (bindables)
+* Use the [[BindableBase class]] as base class to create small non navigateable, very basic view models (bindables)
 * Use the [[DelegateCommand class]] to create instances of commands, that implement the `ICommand` interface
