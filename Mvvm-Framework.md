@@ -23,3 +23,9 @@ To create an MvvmKit application, do the following:
 * Use the [[ComponentBase class]] as base class to all component view models.
 * Use the [[BindableBase class]] as base class to create small non navigateable, very basic view models (bindables)
 * Use the [[DelegateCommand class]] to create instances of commands, that implement the `ICommand` interface
+
+## View Resolution
+* The `IViewResolver` interface contains a single method that accepts a view model type and returns the matching view type. You may implement it in order to define a rule that matches view and view model types.
+* The `DefaultViewResolver` class is a default such implementation that removes the `Vm` postfix and replaces it with `View`, which answers to the naming standart of the MvvmKit. 
+* The `DataTemplateWrapper` class is an internal static class that contains a method that accepts view model type and view type, and builds a data template for the view model type, that creates an instance of the view type.
+* The `ViewTemplateSelector` class is a `DataTemplateSelector` that creates a view for a view model content. It uses an injected `IViewResolver` to find the matching view type, and then constructs the `DataTemplate` using `DataTemplateWrapper`
