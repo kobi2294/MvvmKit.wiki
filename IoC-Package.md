@@ -22,3 +22,4 @@ MvvmKit adds an additional extension method to IUnityContainer, which allows you
 ```
 
 Now assuming you have a class `MyClass` that depends on ILog, you can resolve it and it will get a logger that was created specifically for MyClass.
+You can see the demo in the IoC samples, in the `ConsoleDemo` project, for a detailed example.
