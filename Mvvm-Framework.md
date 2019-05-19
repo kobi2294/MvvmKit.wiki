@@ -21,6 +21,7 @@ To create an MvvmKit application, do the following:
 ## Core Concepts
 * Dependency Injection using Unity
 * [[Region Based Navigation]]
+* [[Developing Async Services]]
 
 ## Core classes
 * Use the [[BootsrtapperBase class]] as base class to create your application bootstrapper
